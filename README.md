@@ -135,7 +135,7 @@ We thank the following partners for their extensive assistance in the developmen
 
 - CDC Clinical and Environmental Microbiology Branch (CEMB)
 - CDC Office of Advanced Molecular Detection (OAMD)
-- CDC Office of Laboratory Science and Safety (OLSS)
+- CDC Office of Laboratory Systems and Response (OLSR)
 - CDC Division of Laboratory Systems (DLS)
 
 ## Contributions and Support
