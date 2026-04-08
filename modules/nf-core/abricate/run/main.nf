@@ -52,7 +52,7 @@ process ABRICATE_RUN {
         --threads $task.cpus \\
         > ${prefix}_resfinder_abricate.txt
 
-    megares_DBVER=\$(cat ${megares}/VERSION.TXT)
+    megares_DBVER=\$(cat ${megares}/VERSION.txt)
     plasmidfinder_DBVER=\$(cat ${plasmidfinder}/VERSION.txt)
     resfinder_DBVER=\$(cat ${resfinder}/VERSION.txt)
 

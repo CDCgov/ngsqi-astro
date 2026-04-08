@@ -1,10 +1,10 @@
-include { ABRICATE_RUN as ABRICATE } from '../../modules/nf-core/abricate/run/main'
-include { RGI_MAIN as RGI } from '../../modules/nf-core/rgi/main'
-include { AMRFINDERPLUS_RUN as AMRFINDERPLUS } from '../../modules/nf-core/amrfinderplus/run/main'
+include { ABRICATE_RUN as ABRICATE } from '../../modules/nf-core/abricate/run/main.nf'
+include { RGI_MAIN as RGI } from '../../modules/nf-core/rgi/main/main.nf'
+include { AMRFINDERPLUS_RUN as AMRFINDERPLUS } from '../../modules/nf-core/amrfinderplus/run/main.nf'
 include { HAMRONIZATION_ABRICATE } from '../../modules/nf-core/hamronization/abricate/main.nf'
-include { HAMRONIZATION_AMRFINDERPLUS } from '../../modules/nf-core/hamronization/amrfinderplus'
-include { HAMRONIZATION_RGI } from '../../modules/nf-core/hamronization/rgi'
-include { HAMRONIZATION_SUMMARIZE } from '../../modules/nf-core/hamronization/summarize.nf'
+include { HAMRONIZATION_AMRFINDERPLUS } from '../../modules/nf-core/hamronization/amrfinderplus/main.nf'
+include { HAMRONIZATION_RGI } from '../../modules/nf-core/hamronization/rgi/main.nf'
+include { HAMRONIZATION_SUMMARIZE } from '../../modules/nf-core/hamronization/summarize/main.nf'
 
 workflow AMR {
 

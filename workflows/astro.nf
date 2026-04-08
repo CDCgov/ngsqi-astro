@@ -106,7 +106,7 @@ workflow ASTRO {
     ================================================================================
     */
 
-    AMR(CONTIGS.out.contigs, params.megares, params.plasmidfinder, params.resfinder, params.card, params.amrfinderdb)
+    AMR(CONTIGS.out.contigs, params.megares, params.resfinder, params.plasmidfinder, params.card, params.amrfinderdb)
     ch_versions = ch_versions.mix(AMR.out.versions)
 
     /*
@@ -153,7 +153,7 @@ workflow ASTRO {
     ================================================================================
     */
 
-    AMRSIM(CONTIGSIM.out.contigs, params.megares, params.plasmidfinder, params.resfinder, params.card, params.amrfinderdb)
+    AMRSIM(CONTIGSIM.out.contigs, params.megares, params.resfinder, params.plasmidfinder, params.card, params.amrfinderdb)
     ch_versions = ch_versions.mix(AMRSIM.out.versions)
     }
     
