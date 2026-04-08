@@ -183,5 +183,5 @@
       "type": "boolean"
     }
   },
-  "required": ["isolates", "ncbi_email", "ncbi_api_key", "mode", "taxadb"]
+  "required": ["ncbi_email", "ncbi_api_key", "mode", "taxadb"]
 }
