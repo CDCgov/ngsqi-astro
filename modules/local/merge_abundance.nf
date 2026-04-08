@@ -1,9 +1,7 @@
-#!/usr/bin/env nextflow
-
 process MERGE_ABUNDANCE {
-    container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
-    'https://depot.galaxyproject.org/singularity/neat:4.2.8--pyhdfd78af_0' :
-    'biocontainers/neat:4.2.8--pyhdfd78af_0' }"
+    label 'process_medium'
+
+    container 'staphb/metaphlan:4.2.4'
 
     input:
     path(profiles)
@@ -12,8 +10,13 @@ process MERGE_ABUNDANCE {
     path("merged_output.txt"), emit: merged_output
     
     script:
-    def profiles = profiles.join(' ')
+    def args = task.ext.args ?: ''
     """
-    python3 ${projectDir}/bin/merge_metaphlan_tables.py ${profiles} > merged_output.txt
+    merge_metaphlan_tables.py *.txt > merged_output.txt
+
+    cat <<-END_VERSIONS > versions.yml
+    "${task.process}":
+        metaphlan: \$(metaphlan --version 2>&1 | awk '{print \$3}')
+    END_VERSIONS
     """
 }
