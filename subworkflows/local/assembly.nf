@@ -1,4 +1,4 @@
-include { MEGAHIT } from '../../modules/nf-core/megahit/main' 
+include { MEGAHIT } from '../../modules/nf-core/megahit/main.nf' 
 include { QUAST } from '../../modules/local/quast.nf'
 
 workflow CONTIGS {
