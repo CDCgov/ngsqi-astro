@@ -4,8 +4,8 @@ process BBMAP_BBDUK {
 
     conda "${moduleDir}/environment.yml"
     container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/bbmap:39.10--h92535d8_0':
-        'biocontainers/bbmap:39.10--h92535d8_0' }"
+        'https://depot.galaxyproject.org/singularity/bbmap:39.25--h92535d8_0':
+        'staphb/bbtools:39.25' }"
 
     input:
     tuple val(meta), path(reads)

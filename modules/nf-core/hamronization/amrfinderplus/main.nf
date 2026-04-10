@@ -4,8 +4,8 @@ process HAMRONIZATION_AMRFINDERPLUS {
 
     conda "${moduleDir}/environment.yml"
     container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/hamronization:1.1.4--pyhdfd78af_0':
-        'biocontainers/hamronization:1.1.4--pyhdfd78af_0' }"
+        'https://depot.galaxyproject.org/singularity/hamronization:1.1.9--pyhdfd78af_0':
+        'quay.io/mrmang/martian-hamronization:latest' }"
 
     input:
     tuple val(meta), path(report)
