@@ -1,5 +1,5 @@
 process QUAST {
-    container 'https://depot.galaxyproject.org/singularity/quast:5.0.2--py37pl526hb5aa323_2'
+    container 'staphb/quast:5.3.0'
     
     input:
     tuple val(meta), path(contigs)
