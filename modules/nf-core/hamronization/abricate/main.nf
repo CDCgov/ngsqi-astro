@@ -4,8 +4,8 @@ process HAMRONIZATION_ABRICATE {
 
     conda "${moduleDir}/environment.yml"
     container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/hamronization:1.1.4--pyhdfd78af_0':
-        'biocontainers/hamronization:1.1.4--pyhdfd78af_0' }"
+        'https://depot.galaxyproject.org/singularity/hamronization:1.1.9--pyhdfd78af_0':
+        'quay.io/mrmang/martian-hamronization:latest' }"
 
     input:
     tuple val(meta), path(report_megares)
@@ -19,8 +19,8 @@ process HAMRONIZATION_ABRICATE {
 
     output:
     tuple val(meta), path("${meta.id}_megares.json"), emit: megares_json
-    tuple val(meta), path("${meta.id}_plasmidfinder.json"), emit: resfinder_json
-    tuple val(meta), path("${meta.id}_resfinder.json"), emit: plasmid_json
+    tuple val(meta), path("${meta.id}_plasmidfinder.json"), emit: plasmid_json
+    tuple val(meta), path("${meta.id}_resfinder.json"), emit: resfinder_json
     tuple val(meta), path("*.tsv") , optional: true, emit: tsv
     path "versions.yml"            , emit: versions
 
