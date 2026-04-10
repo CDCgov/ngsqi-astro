@@ -1,6 +1,6 @@
 process METAPHLAN_DB {
 
-    container 'staphb/metaphlan:4.1.1'
+    container 'staphb/metaphlan:4.2.4'
 
     output:
     path "metaphlan_db_latest"      , emit: db
@@ -11,18 +11,27 @@ process METAPHLAN_DB {
 
     script:
     def args = task.ext.args ?: ''
-    def database_version = 'mpa_vJun23_CHOCOPhlAnSGB_202403'
+    def database_version = 'mpa_vJan25_CHOCOPhlAnSGB_202503'
 
     """
+    mkdir -p metaphlan_db_latest
+
+    # MetaPhlAn 4.2.2+ changed --bowtie2db to --db_dir
     metaphlan \\
         --install \\
         --index $database_version \\
         --nproc $task.cpus \\
-        --bowtie2db metaphlan_db_latest \\
+        --db_dir metaphlan_db_latest \\
         $args
+
+    # Verify database was created properly
+    echo "MetaPhlAn database creation completed. Contents:"
+    find metaphlan_db_latest -type f -name "*.bt2*" | head -10
+
     cat <<-END_VERSIONS > versions.yml
     "${task.process}":
-        metaphlan: \$(metaphlan --version 2>&1 | awk '{print \$3}')
+        metaphlan: \$(metaphlan --version 2>&1 | head -n 1 | awk '{print \$3}')
+        metaphlan-database: $database_version
     END_VERSIONS
     """
 }
